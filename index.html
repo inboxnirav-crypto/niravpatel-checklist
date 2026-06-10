@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nirav Patel Realtor — Home Closing Checklist</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#DC1C2E;--grey:#545454;--shell:#FFF9F6;--whisper:#F8F8F8;--dark:#2a2a2a;--lred:#fde8e8;--border:rgba(0,0,0,.07)}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:#f0eee9;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem}
+.app{width:100%;max-width:700px}
+.pg{display:none}.pg.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(0)}65%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ani{animation:fadeUp .3s ease both}
+
+.logo-name{font-weight:700;font-size:15px;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.logo-script{font-family:Georgia,serif;font-size:12px;font-style:italic;color:var(--grey);margin-top:1px}
+
+.hero{background:var(--red);border-radius:20px 20px 0 0;padding:2.25rem 1.75rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:'';position:absolute;bottom:-80px;left:15%;width:320px;height:320px;border-radius:50%;background:rgba(0,0,0,.06)}
+
+.card{background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:.875rem}
+.card-attached{background:#fff;border:0.5px solid var(--border);border-top:none;border-radius:0 0 20px 20px;padding:1.75rem;margin-bottom:.875rem}
+
+.inp{width:100%;padding:11px 14px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;font-size:14px;background:var(--whisper);color:var(--dark);transition:all .2s;font-family:'Nunito Sans',sans-serif}
+.inp:focus{outline:none;border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(220,28,46,.1)}
+.lbl{font-size:11px;font-weight:700;color:var(--grey);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+
+.btn-main{width:100%;padding:13px;border-radius:11px;border:none;background:var(--red);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito Sans',sans-serif;letter-spacing:.03em;transition:background .2s}
+.btn-main:hover{background:#b8151f}
+.btn-sm{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;border:1.5px solid rgba(0,0,0,.1);background:transparent;color:var(--grey);font-size:12px;font-weight:700;cursor:pointer;font-family:'Nunito Sans',sans-serif;transition:all .15s}
+.btn-sm:hover{background:var(--whisper)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:#b8151f;border-color:#b8151f}
+.btn-white-outline{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-white-outline:hover{background:rgba(255,255,255,.12)}
+
+.tabs{display:flex;background:var(--whisper);border-radius:10px;padding:3px;gap:3px;margin-bottom:1.25rem}
+.tab{flex:1;padding:8px 6px;border:none;background:transparent;border-radius:8px;font-size:12px;font-weight:700;color:#aaa;cursor:pointer;font-family:'Nunito Sans',sans-serif;transition:all .2s}
+.tab.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+.pbar-white{background:rgba(255,255,255,.22);border-radius:99px;height:7px;overflow:hidden}
+.pbar-white-fill{height:100%;border-radius:99px;background:#fff;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.pbar-red{background:rgba(220,28,46,.12);border-radius:99px;height:7px;overflow:hidden}
+.pbar-red-fill{height:100%;border-radius:99px;background:var(--red);transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.stat{background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center}
+.stat-n{font-size:22px;font-weight:700;color:var(--dark)}
+.stat-l{font-size:10px;color:#bbb;margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+
+.badge{display:inline-flex;align-items:center;font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700}
+.b-done{background:var(--lred);color:#b8151f}
+.b-mid{background:#fff3e0;color:#b45309}
+.b-off{background:var(--whisper);color:#bbb}
+
+.crow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.crow:last-child{border-bottom:none}
+.av{border-radius:50%;background:var(--lred);color:var(--red);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+
+/* TASK ROWS */
+.trow{display:flex;align-items:flex-start;gap:12px;padding:10px 8px;border-radius:9px;cursor:pointer;transition:background .15s;margin:0 -8px}
+.trow:hover{background:var(--shell)}
+.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid #ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all .2s;background:#fff}
+.chk.done{background:var(--red);border-color:var(--red);animation:popIn .25s ease}
+.chk.done::after{content:'';display:block;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.trow:hover .chk:not(.done){border-color:var(--red);background:var(--lred)}
+.tlab{flex:1;font-size:13px;color:var(--dark);line-height:1.55}
+.tlab.done{color:#bbb;text-decoration:line-through}
+.tnote{font-size:11px;color:#bbb;margin-top:3px;line-height:1.5;font-style:italic}
+
+/* section headers */
+.sec-head{display:flex;align-items:center;gap:9px;padding:14px 0 6px;margin-top:4px}
+.sec-div{border:none;border-top:1px solid rgba(0,0,0,.05);margin:2px 0 4px}
+
+.err-box{padding:10px 14px;border-radius:9px;font-size:13px;background:var(--lred);color:#b8151f;border:1px solid #f5c6c6;margin-bottom:12px;display:none;font-weight:600}
+.success-box{background:var(--lred);border:1px solid #f5c6c6;border-radius:14px;padding:1.5rem;text-align:center;display:none;margin-top:.5rem}
+
+
+
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center}
+.modal-bg.on{display:flex}
+.modal{background:#fff;border-radius:18px;padding:1.75rem;width:480px;max-width:95vw;max-height:88vh;overflow-y:auto;animation:fadeUp .2s ease}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.epre{background:var(--whisper);border-radius:10px;padding:14px;font-size:12px;line-height:1.9;white-space:pre-wrap;color:var(--grey)}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);color:#fff;padding:10px 22px;border-radius:99px;font-size:13px;font-weight:700;z-index:9999;white-space:nowrap;pointer-events:none;animation:fadeUp .2s ease}
+
+/* tip callout */
+.tip{background:var(--shell);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:9px 12px;margin:4px 0 6px 30px;font-size:12px;color:var(--grey);line-height:1.6;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- LOGIN -->
+<div class="pg on" id="pg-login">
+  <div class="hero ani">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;position:relative;z-index:1">
+      <div>
+        <div class="logo-name" style="color:#fff">Nirav Patel</div>
+        <div class="logo-script" style="color:rgba(255,255,255,.65)">Realtor</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:99px;padding:5px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.05em">CLIENT PORTAL</div>
+    </div>
+    <div style="position:relative;z-index:1">
+      <div style="font-size:27px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px">Congratulations on<br>your new home!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.6)">Follow Nirav's step-by-step closing guide below</div>
+    </div>
+  </div>
+  <div class="card-attached ani">
+    <div class="err-box" id="lerr"></div>
+    <div style="margin-bottom:12px"><label class="lbl">Username</label><input class="inp" id="lu" placeholder="Enter your username" autocomplete="username"/></div>
+    <div style="margin-bottom:18px"><label class="lbl">Password</label><input class="inp" id="lp" type="password" placeholder="Enter your password" autocomplete="current-password"/></div>
+    <button class="btn-main" onclick="doLogin()">Sign in to my checklist &nbsp;→</button>
+
+  </div>
+
+</div>
+
+<!-- ADMIN -->
+<div class="pg" id="pg-niravpatel">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem" class="ani">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:42px;height:42px;border-radius:12px;background:var(--lred);display:flex;align-items:center;justify-content:center">
+        <i class="ti ti-home-2" style="font-size:20px;color:var(--red)"></i>
+      </div>
+      <div>
+        <div class="logo-name" style="font-size:13px">Nirav Patel</div>
+        <div style="font-size:11px;color:#bbb;font-weight:600">Realtor Dashboard</div>
+      </div>
+    </div>
+    <button class="btn-sm" onclick="logout()"><i class="ti ti-logout"></i> Sign out</button>
+  </div>
+  <div class="stat-grid ani" id="niravpatel-stats"></div>
+  <div class="tabs ani">
+    <button class="tab on" onclick="aTab('clients',this)"><i class="ti ti-users" style="font-size:13px"></i> Clients</button>
+    <button class="tab" onclick="aTab('tasks',this)"><i class="ti ti-checklist" style="font-size:13px"></i> Checklist</button>
+    <button class="tab" onclick="aTab('reminders',this)"><i class="ti ti-mail" style="font-size:13px"></i> Reminders</button>
+  </div>
+  <div id="at-clients" class="ani"></div>
+  <div id="at-tasks" style="display:none"></div>
+  <div id="at-reminders" style="display:none"></div>
+</div>
+
+<!-- CLIENT -->
+<div class="pg" id="pg-client">
+  <div class="hero ani">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;position:relative;z-index:1">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="av" id="cav" style="width:44px;height:44px;font-size:14px;background:rgba(255,255,255,.2);color:#fff"></div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#fff" id="cname"></div>
+          <div style="font-size:11px;color:rgba(255,255,255,.55);font-weight:600" id="csub"></div>
+        </div>
+      </div>
+      <button class="btn-sm btn-white-outline" onclick="logout()"><i class="ti ti-logout"></i> Sign out</button>
+    </div>
+    <div style="position:relative;z-index:1">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+        <div style="font-size:11px;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Closing checklist progress</div>
+        <div style="font-size:32px;font-weight:700;color:#fff;line-height:1" id="cpct">0%</div>
+      </div>
+      <div class="pbar-white"><div class="pbar-white-fill" id="cpbar" style="width:0%"></div></div>
+      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:9px;font-weight:600" id="csub2"></div>
+    </div>
+  </div>
+  <div class="stat-grid ani" style="margin-top:.5rem" id="client-stats"></div>
+  <div class="card ani" style="padding:.5rem .75rem" id="ctasks"></div>
+  <div class="success-box ani" id="cdone">
+    <div style="font-size:28px;color:var(--red);margin-bottom:10px"><i class="ti ti-confetti"></i></div>
+    <div style="font-size:17px;font-weight:700;color:var(--dark)">Closing checklist complete!</div>
+    <div style="font-size:13px;color:var(--grey);margin-top:5px">Wishing you all the best in your new home.</div>
+    <a href="https://g.page/r/CR5-Jdn2j7I4EAE/review" target="_blank" style="display:inline-block;margin-top:14px;background:var(--red);color:#fff;padding:9px 20px;border-radius:99px;font-size:13px;font-weight:700;text-decoration:none">Leave Nirav a Google review ★</a>
+    <div style="font-size:12px;color:#ccc;margin-top:10px;font-style:italic">— Nirav Patel, Realtor</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ADD CLIENT MODAL -->
+<div class="modal-bg" id="ov-add" onclick="ovClose(event,'ov-add')">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem">
+      <div>
+        <div style="font-size:17px;font-weight:700;color:var(--dark)">Add new client</div>
+        <div style="font-size:12px;color:#bbb;margin-top:3px">Create login credentials for your buyer</div>
+      </div>
+      <button class="btn-sm" onclick="closeOv('ov-add')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div><label class="lbl">Full name</label><input class="inp" id="nc-n" placeholder="Jane Smith"/></div>
+      <div><label class="lbl">Email</label><input class="inp" id="nc-e" placeholder="jane@email.com"/></div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div><label class="lbl">Username</label><input class="inp" id="nc-u" placeholder="smith2025"/></div>
+      <div><label class="lbl">Password</label><input class="inp" id="nc-p" placeholder="Temp@123"/></div>
+    </div>
+    <div style="margin-bottom:18px"><label class="lbl">Target closing date</label><input class="inp" id="nc-d" type="date"/></div>
+    <button class="btn-main" onclick="saveClient()"><i class="ti ti-user-plus"></i> Create client account</button>
+  </div>
+</div>
+
+<!-- EMAIL MODAL -->
+<div class="modal-bg" id="ov-email" onclick="ovClose(event,'ov-email')">
+  <div class="modal" style="width:520px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--dark)" id="em-title">Email preview</div>
+        <div style="font-size:12px;color:#bbb;margin-top:2px" id="em-to"></div>
+      </div>
+      <button class="btn-sm" onclick="closeOv('ov-email')"><i class="ti ti-x"></i></button>
+    </div>
+    <div style="background:var(--lred);border-radius:9px;padding:10px 14px;margin-bottom:12px">
+      <div style="font-size:10px;font-weight:700;color:#b8151f;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Subject</div>
+      <div style="font-size:13px;color:var(--red);font-weight:700" id="em-sub"></div>
+    </div>
+    <div class="epre" id="em-body"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:1rem">
+      <button class="btn-sm" onclick="closeOv('ov-email')">Cancel</button>
+      <button class="btn-sm btn-red" onclick="confirmSend()"><i class="ti ti-send"></i> Send reminder</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── TASK DATA from Nirav's Home Closing Guide ──────────────────────────────
+const SECTIONS = [
+  {
+    id:'legal', label:'Legal', icon:'ti-gavel',
+    tasks:[
+      {id:'l1', text:'Make sure a lawyer is assigned to your transaction.'},
+      {id:'l2', text:'Share any required documents with your lawyer promptly if requested. Look out for an email.'},
+      {id:'l3', text:'Provide home insurance proof to the lawyer\'s office in advance. Insurance start date must match the closing date.'},
+      {id:'l4', text:'Confirm mortgage instructions are received by the lawyer at least 14 days before closing.'},
+      {id:'l5', text:'Review statement of adjustments and clarify any questions.'},
+      {id:'l6', text:'Confirm if any outstanding utility bills or property taxes are included in closing adjustments.'},
+      {id:'l7', text:'Opt in for title insurance with the lawyer.'},
+      {id:'l8', text:'Check with lawyer 15 days before closing that title search is done and no issues exist (e.g. seller short of funds, additional registered mortgage).'},
+      {id:'l9', text:'Note: you may be offered a free 6-month maintenance program — you don\'t have to take it.', tip:true},
+      {id:'l10', text:'Ask lawyer to schedule signing and draft-making at least 3–5 days before closing.'},
+      {id:'l11', text:'Do not organize celebrations or send invitations until after closing has been completed.', tip:true},
+    ]
+  },
+  {
+    id:'finance', label:'Finance', icon:'ti-currency-dollar',
+    tasks:[
+      {id:'f1', text:'Confirm mortgage broker has provided you with the mortgage approval letter outlining the terms.'},
+      {id:'f2', text:'Withdraw any planned funds from your bank (TFSA, RRSP, etc.).'},
+      {id:'f3', text:'If receiving borrowed funds from friends or family, contact your mortgage broker to arrange it.'},
+      {id:'f4', text:'Confirm mortgage instructions are sent by your mortgage broker to the lawyer at least 14 days before closing.'},
+    ]
+  },
+  {
+    id:'property', label:'Property & Utilities', icon:'ti-home',
+    tasks:[
+      {id:'p1', text:'Hydro — find your local provider and set up your account to start on the closing date.'},
+      {id:'p2', text:'Gas — find your local provider and set up your account to start on the closing date.'},
+      {id:'p3', text:'Water & Sewage — find your local provider and set up your account to start on the closing date.'},
+      {id:'p4', text:'Property tax — confirm with the city that it has been properly registered (done after closing).'},
+      {id:'p5', text:'Rental items (hot water tank, water softener) — locate the provider\'s name on the sticker on each item.'},
+      {id:'p6', text:'Check appliances (stove, fridge, dishwasher, washer, dryer) for active warranty and register under your name on closing day.'},
+      {id:'p7', text:'POTL/Condo setup — contact management company to register as new owner (done after closing).'},
+      {id:'p8', text:'Canada Post — request a mailbox lock change online to receive new keys (done after closing).'},
+      {id:'p9', text:'Arrange internet, cable, and phone service transfers or new setups.'},
+      {id:'p10', text:'Check garbage and recycling pickup schedules in your new area.'},
+      {id:'p11', text:'Confirm moving date and coordinate with movers or rental companies.'},
+      {id:'p12', text:'Arrange change of address notifications for mail, banks, subscriptions, and other services.'},
+    ]
+  },
+  {
+    id:'closing', label:'Closing day check', icon:'ti-key',
+    tasks:[
+      {id:'c1', text:'Await the lockbox code directly from the lawyer — keys can arrive anytime 10AM–5PM, plan accordingly.', tip:true},
+      {id:'c2', text:'Test all appliances: fridge, stove, dishwasher, washer, dryer, AC, furnace, hot water tank, water softener.'},
+      {id:'c3', text:'Confirm all lights and electrical fixtures are working.'},
+      {id:'c4', text:'Look for any major damage beyond normal wear and tear from moving.'},
+      {id:'c5', text:'Inspect for any signs of water leakage.'},
+      {id:'c6', text:'Make sure bathroom and laundry plumbing is functioning properly.'},
+      {id:'c7', text:'Verify all keys, garage remotes, and access devices are present.'},
+      {id:'c8', text:'Check that garage and other areas are cleared of personal items or garbage.'},
+      {id:'c9', text:'If the "For Sale" sign or lockbox is still on the lawn, let Nirav know.'},
+      {id:'c10', text:'Review the backyard, shed, and any exterior spaces.'},
+      {id:'c11', text:'Ensure all agreed-upon repairs or conditions from the sale are met.'},
+      {id:'c12', text:'If anything looks off or concerning, contact Nirav and your lawyer right away.', tip:true},
+    ]
+  },
+  {
+    id:'tarion', label:'Tarion warranty', icon:'ti-shield-check',
+    tasks:[
+      {id:'w1', text:'If your home is covered under Tarion warranty, register it to preserve your eligibility. Resale homes built less than 7 years ago also qualify.'},
+      {id:'w2', text:'Contact Tarion at 1-877-982-7466 or customerservice@tarion.com and provide your Agreement of Purchase and Sale or Transfer Deed.'},
+    ]
+  },
+  {
+    id:'pdi', label:'PDI (pre-construction only)', icon:'ti-clipboard-check',
+    tasks:[
+      {id:'pdi1', text:'Complete the Pre-Delivery Inspection (PDI) — the final walkthrough before closing, usually 2–3 days prior.'},
+      {id:'pdi2', text:'Ask Nirav for the PDI checklist and use it during your visit with the builder\'s rep.'},
+      {id:'pdi3', text:'Confirm the property is in the condition agreed in the Agreement of Purchase and Sale.'},
+      {id:'pdi4', text:'Verify that any repairs promised by the seller are completed.'},
+    ]
+  },
+  {
+    id:'celebrate', label:'Celebrate!', icon:'ti-confetti',
+    tasks:[
+      {id:'cel1', text:'Inform Nirav of your housewarming, pooja, or celebration date and time so his team can help capture the moment.'},
+      {id:'cel2', text:'Leave Nirav a Google review — it truly makes a big difference! → https://g.page/r/CR5-Jdn2j7I4EAE/review'},
+      {id:'cel3', text:'Google review done by both parties.'},
+    ]
+  },
+];
+
+const ALL_TASKS = SECTIONS.flatMap(s => s.tasks);
+
+let clients = [
+  {id:'c1',name:'Sarah & Mike Chen',email:'sarah.chen@email.com',username:'chen2025',password:'Home@123',targetClose:'Apr 15, 2025',completed:['l1','l2','l3','l4','l5','f1','f2','f3','f4','p1','p2']},
+  {id:'c2',name:'James Okafor',email:'j.okafor@email.com',username:'okafor2025',password:'James@456',targetClose:'May 1, 2025',completed:['l1','l2','l3']},
+  {id:'c3',name:'Priya Sharma',email:'priya.s@email.com',username:'sharma2025',password:'Priya@789',targetClose:'Jun 30, 2025',completed:[]},
+];
+
+let cur=null, emailTarget=null;
+const $=id=>document.getElementById(id);
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const pct=c=>Math.round(c.completed.length/ALL_TASKS.length*100);
+const pending=c=>ALL_TASKS.filter(t=>!c.completed.includes(t.id));
+
+function show(id){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));$(id).classList.add('on')}
+function openOv(id){$(id).classList.add('on')}
+function closeOv(id){$(id).classList.remove('on')}
+function ovClose(e,id){if(e.target===$(id))closeOv(id)}
+
+function toast(msg,ok=true){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const d=document.createElement('div');d.className='toast';
+  d.style.background=ok?'var(--red)':'var(--grey)';d.textContent=msg;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3000);
+}
+function qAdmin(){$('lu').value='niravpatel';$('lp').value='NiravPatel@2025';doLogin()}
+
+function doLogin(){
+  const u=$('lu').value.trim(),p=$('lp').value.trim();
+  $('lerr').style.display='none';
+  if(u==='niravpatel'&&p==='NiravPatel@2025'){renderAdmin();show('pg-niravpatel');return}
+  const c=clients.find(x=>x.username===u&&x.password===p);
+  if(c){cur=c;renderClient();show('pg-client');return}
+  $('lerr').textContent='Incorrect username or password.';$('lerr').style.display='block';
+}
+$('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+function logout(){cur=null;$('lu').value='';$('lp').value='';$('lerr').style.display='none';show('pg-login')}
+
+function aTab(name,btn){
+  ['clients','tasks','reminders'].forEach(t=>{$('at-'+t).style.display=t===name?'block':'none'});
+  document.querySelectorAll('#pg-niravpatel .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  if(name==='tasks')renderAdminTasks();
+  if(name==='reminders')renderReminders();
+}
+
+function renderAdmin(){
+  const total=clients.length, done=clients.filter(c=>pct(c)===100).length, active=clients.filter(c=>pct(c)>0&&pct(c)<100).length;
+  $('niravpatel-stats').innerHTML=`
+    <div class="stat"><div class="stat-n">${total}</div><div class="stat-l">Clients</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--red)">${active}</div><div class="stat-l">In Progress</div></div>
+    <div class="stat"><div class="stat-n" style="color:#16a34a">${done}</div><div class="stat-l">Complete</div></div>`;
+  $('at-clients').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <span style="font-size:13px;font-weight:700;color:var(--grey)">${total} active client${total!==1?'s':''}</span>
+      <button class="btn-sm btn-red" onclick="openOv('ov-add')"><i class="ti ti-plus"></i> Add client</button>
+    </div>
+    <div class="card" style="padding:.25rem 1rem">`+
+  clients.map(c=>{const p=pct(c);return`<div class="crow">
+    <div class="av" style="width:40px;height:40px">${ini(c.name)}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:700;color:var(--dark)">${c.name}</div>
+      <div style="font-size:11px;color:#bbb;font-weight:600;margin-bottom:7px">${c.email} · <code style="font-size:11px">${c.username}</code></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="pbar-red" style="flex:1"><div class="pbar-red-fill" style="width:${p}%"></div></div>
+        <span style="font-size:11px;font-weight:700;color:var(--grey);min-width:28px">${p}%</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;margin-left:8px">
+      <span class="badge ${p===100?'b-done':p>0?'b-mid':'b-off'}">${p===100?'Complete':p>0?'Active':'Not started'}</span>
+      <button class="btn-sm" onclick="deleteClient(event,'${c.id}')" style="border-color:rgba(220,28,46,.25);color:var(--red);font-size:11px;padding:4px 9px"><i class="ti ti-trash" style="font-size:12px"></i> Delete</button>
+    </div>
+  </div>`;}).join('')+`</div>`;
+}
+
+function renderAdminTasks(){
+  $('at-tasks').innerHTML=`<div class="card" style="padding:.5rem .75rem">`+
+  SECTIONS.map((s,si)=>{
+    return`${si>0?'<hr class="sec-div">':''}<div class="sec-head"><i class="ti ${s.icon}" style="font-size:16px;color:var(--red)"></i><span style="font-size:13px;font-weight:700;color:var(--dark)">${s.label}</span><span style="font-size:11px;color:#ccc;font-weight:600;margin-left:4px">${s.tasks.length} tasks</span></div>`+
+    s.tasks.map(t=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:7px 6px">
+      <div style="width:6px;height:6px;border-radius:50%;background:#e0e0e0;flex-shrink:0;margin-top:5px"></div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">${t.text}</div>
+    </div>`).join('');
+  }).join('')+`</div>`;
+}
+
+function renderReminders(){
+  $('at-reminders').innerHTML=`<div class="card" style="padding:.5rem 1rem">
+    <p style="font-size:13px;color:#bbb;font-weight:600;padding:10px 0 12px;border-bottom:1px solid rgba(0,0,0,.04)">Send reminder emails to clients with outstanding checklist items.</p>`+
+  clients.map(c=>{const p=pending(c).length,pv=pct(c);return`<div class="crow">
+    <div class="av" style="width:40px;height:40px">${ini(c.name)}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:700;color:var(--dark)">${c.name}</div>
+      <div style="font-size:11px;color:#bbb;font-weight:600">${p} item${p!==1?'s':''} remaining · closes ${c.targetClose}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:5px">
+        <div class="pbar-red" style="width:70px"><div class="pbar-red-fill" style="width:${pv}%"></div></div>
+        <span style="font-size:11px;font-weight:700;color:var(--grey)">${pv}%</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0">
+      <button class="btn-sm" onclick="previewEmail('${c.id}')"><i class="ti ti-eye"></i> Preview</button>
+      <button class="btn-sm btn-red" onclick="quickSend('${c.id}')"><i class="ti ti-send"></i> Send</button>
+    </div>
+  </div>`;}).join('')+`</div>`;
+}
+
+function emailBody(c){
+  const p=pending(c),d=pct(c);
+  let b=`Hi ${c.name.split(' ')[0]},\n\nYou're ${d}% of the way through your closing checklist — great progress!\n\nYou have ${p.length} item${p.length!==1?'s':''} remaining before your target closing date of ${c.targetClose}.\n\nOutstanding items:\n`;
+  SECTIONS.forEach(s=>{
+    const sp=p.filter(t=>s.tasks.find(x=>x.id===t.id));
+    if(sp.length) b+=`\n[${s.label}]\n`+sp.map(t=>`  • ${t.text}`).join('\n')+'\n';
+  });
+  b+=`\nLog in to your portal at any time to update your progress.\n\nWarm regards,\nNirav Patel\nRealtor\ninfo@niravpatel.ca`;
+  return b;
+}
+function previewEmail(cid){
+  const c=clients.find(x=>x.id===cid);emailTarget=c;
+  $('em-title').textContent='Email to '+c.name;$('em-to').textContent='→ '+c.email;
+  $('em-sub').textContent='Action required — '+pending(c).length+' closing checklist items remaining';
+  $('em-body').textContent=emailBody(c);openOv('ov-email');
+}
+function confirmSend(){if(!emailTarget)return;closeOv('ov-email');toast('Reminder sent to '+emailTarget.name+' ✓');emailTarget=null}
+function quickSend(cid){toast('Reminder sent to '+clients.find(x=>x.id===cid).name+' ✓')}
+
+function deleteClient(e, cid){
+  e.stopPropagation();
+  const c=clients.find(x=>x.id===cid);
+  if(!confirm('Delete '+c.name+'? This cannot be undone.'))return;
+  clients=clients.filter(x=>x.id!==cid);
+  renderAdmin();toast(c.name+' removed');
+}
+  const n=$('nc-n').value.trim(),e=$('nc-e').value.trim(),u=$('nc-u').value.trim(),p=$('nc-p').value.trim(),d=$('nc-d').value;
+  if(!n||!e||!u||!p){toast('Please fill in all fields',false);return}
+  if(clients.find(c=>c.username===u)){toast('Username already taken',false);return}
+  clients.push({id:'c'+Date.now(),name:n,email:e,username:u,password:p,targetClose:d||'TBD',completed:[]});
+  closeOv('ov-add');renderAdmin();toast(n+' added ✓');
+}
+
+function renderClient(){
+  $('cav').textContent=ini(cur.name);$('cname').textContent=cur.name;$('csub').textContent='Closing: '+cur.targetClose;
+  refreshProgress();refreshTasks();
+}
+function refreshProgress(){
+  const c=cur,p=pct(c),done=c.completed.length,rem=ALL_TASKS.length-done;
+  $('cpct').textContent=p+'%';$('cpbar').style.width=p+'%';
+  $('csub2').textContent=done+' of '+ALL_TASKS.length+' tasks completed · '+rem+' remaining';
+  $('cdone').style.display=p===100?'block':'none';
+  $('client-stats').innerHTML=`
+    <div class="stat"><div class="stat-n" style="color:var(--red)">${p}%</div><div class="stat-l">Complete</div></div>
+    <div class="stat"><div class="stat-n" style="color:#16a34a">${done}</div><div class="stat-l">Done</div></div>
+    <div class="stat"><div class="stat-n">${rem}</div><div class="stat-l">Remaining</div></div>`;
+}
+function refreshTasks(){
+  const c=cur;
+  $('ctasks').innerHTML=SECTIONS.map((s,si)=>{
+    const cd=s.tasks.filter(t=>c.completed.includes(t.id)).length;
+    return`${si>0?'<hr class="sec-div" style="margin:4px 0">':''}<div class="sec-head"><i class="ti ${s.icon}" style="font-size:16px;color:var(--red)"></i><span style="font-size:12px;font-weight:700;color:var(--dark)">${s.label}</span><span style="font-size:11px;color:#ccc;font-weight:700;margin-left:auto">${cd}/${s.tasks.length}</span></div>`+
+    s.tasks.map(t=>{
+      const done=c.completed.includes(t.id);
+      return`<div class="trow" onclick="toggle('${t.id}')">
+        <div class="chk ${done?'done':''}"></div>
+        <div class="tlab ${done?'done':''}">${t.text}</div>
+      </div>`;
+    }).join('');
+  }).join('');
+}
+function toggle(tid){
+  const c=cur,i=c.completed.indexOf(tid);
+  if(i>-1)c.completed.splice(i,1);else c.completed.push(tid);
+  clients.find(x=>x.id===c.id).completed=[...c.completed];
+  refreshProgress();refreshTasks();
+}
+</script>
+</body>
+</html>
